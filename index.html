@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPORTS STORE</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="page-store">
+
+  <div id="auth-guard">Verifying Account...</div>
+
+  <header>
+    <div class="brand">SPORTS STORE</div>
+    <div class="nav-actions">
+      <span class="user-badge" id="user-display"></span>
+      <button class="btn" onclick="openOrdersModal()">My Orders</button>
+      <button class="btn btn-primary" onclick="toggleCart(true)">Cart (<span id="cart-count">0</span>)</button>
+      <button class="btn" onclick="signOut()">Sign Out</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4" />
+      <source src="https://raw.githubusercontent.com/zeez14308-ai/project/main/video.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>BUILT FOR PERFORMANCE</h1>
+      <p>Pro-Grade Athletic Gear &amp; Equipment</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="categories" id="category-filters">
+        <button class="cat-btn active" onclick="filterCategory('ALL', this)">All</button>
+      </div>
+      <input type="text" class="search-box" id="search-input" placeholder="Search gear..." oninput="renderProducts()" />
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <div class="empty-state">Loading products...</div>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="cart-backdrop" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button class="btn" onclick="toggleCart(false)">Close</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="btn btn-primary full-btn" onclick="openCheckoutModal()">Place Order</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkout-modal" onclick="if(event.target === this) closeCheckoutModal()">
+    <div class="modal">
+      <div class="drawer-header">
+        <h2>Delivery Details</h2>
+        <button class="btn" onclick="closeCheckoutModal()">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="checkout-summary">
+          <span id="checkout-item-count">0 items</span>
+          <span id="checkout-total">₹0</span>
+        </div>
+        <div class="saved-badge" id="saved-addr-note">Saved address loaded automatically (you can edit if needed)</div>
+        <form id="checkout-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="addr-name">Recipient Name</label>
+              <input type="text" id="addr-name" placeholder="Full Name" required />
+            </div>
+            <div class="input-group">
+              <label for="addr-phone">Phone Number</label>
+              <input type="tel" id="addr-phone" placeholder="10-digit mobile" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="addr-street">Delivery Address</label>
+            <textarea id="addr-street" rows="3" placeholder="House No, Street, Area, Landmark" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="addr-city">City</label>
+              <input type="text" id="addr-city" placeholder="City" required />
+            </div>
+            <div class="input-group">
+              <label for="addr-pin">Pincode</label>
+              <input type="text" id="addr-pin" placeholder="6-digit pincode" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary full-btn" id="confirm-order-btn">Confirm &amp; Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="orders-modal" onclick="if(event.target === this) closeOrdersModal()">
+    <div class="modal">
+      <div class="drawer-header">
+        <h2><span class="live-dot"></span>My Orders (Live)</h2>
+        <button class="btn" onclick="closeOrdersModal()">Close</button>
+      </div>
+      <div class="drawer-body" id="orders-list">
+        <div class="empty-state">Loading orders...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

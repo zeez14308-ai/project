@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPORTS STORE — Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="page-admin">
+
+  <header>
+    <div class="brand">SPORTS STORE <span>ADMIN</span></div>
+    <div class="header-actions">
+      <button class="btn" onclick="refreshAll()">Refresh</button>
+      <button class="btn btn-primary" onclick="openSettings()">API Settings</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('products', this)">Products (<span id="count-products">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('orders', this)">Orders (<span id="count-orders">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('users', this)">Users (<span id="count-users">0</span>)</button>
+    </div>
+
+    <section id="sec-products" class="section active">
+      <div class="panel">
+        <h2>Add New Product</h2>
+        <form id="product-form">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="p-name">Product Name</label>
+              <input type="text" id="p-name" placeholder="e.g. Pro Cricket Bat" required />
+            </div>
+            <div class="input-group">
+              <label for="p-category">Category</label>
+              <select id="p-category" required></select>
+            </div>
+            <div class="input-group">
+              <label for="p-price">Price (₹)</label>
+              <input type="number" id="p-price" min="1" placeholder="1499" required />
+            </div>
+            <div class="input-group">
+              <label for="p-image">Product Image (Auto WebP)</label>
+              <input type="file" id="p-image" accept="image/*" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="add-prod-btn">Upload &amp; Add Product</button>
+        </form>
+      </div>
+
+      <div class="grid" id="products-grid">
+        <div class="empty">Loading products...</div>
+      </div>
+    </section>
+
+    <section id="sec-orders" class="section">
+      <div id="orders-list">
+        <div class="empty">Loading orders...</div>
+      </div>
+    </section>
+
+    <section id="sec-users" class="section">
+      <div class="grid" id="users-grid">
+        <div class="empty">Loading users...</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Product</h3>
+        <button class="btn" onclick="closeEditModal()">X</button>
+      </div>
+      <form id="edit-product-form">
+        <input type="hidden" id="edit-id" />
+        <input type="hidden" id="edit-old-image" />
+        <div class="input-group mb-14">
+          <label for="edit-name">Product Name</label>
+          <input type="text" id="edit-name" required />
+        </div>
+        <div class="input-group mb-14">
+          <label for="edit-category">Category</label>
+          <select id="edit-category" required></select>
+        </div>
+        <div class="input-group mb-14">
+          <label for="edit-price">Price (₹)</label>
+          <input type="number" id="edit-price" min="1" required />
+        </div>
+        <div class="input-group">
+          <label for="edit-image">Replace Image (Optional)</label>
+          <input type="file" id="edit-image" accept="image/*" />
+        </div>
+        <div class="modal-footer">
+          <span></span>
+          <div class="modal-footer-right">
+            <button type="button" class="btn" onclick="closeEditModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-edit-btn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>API Settings</h3>
+        <button class="btn" onclick="closeSettings()">X</button>
+      </div>
+      <div class="input-group mb-14">
+        <label for="cfg-url">Supabase Project URL</label>
+        <input type="text" id="cfg-url" placeholder="https://xxxx.supabase.co" />
+      </div>
+      <div class="input-group mb-14">
+        <label for="cfg-key">Supabase Publishable / Anon Key</label>
+        <input type="text" id="cfg-key" placeholder="sb_publishable_..." />
+      </div>
+      <div class="input-group">
+        <label for="cfg-imgbb">ImgBB API Key</label>
+        <input type="text" id="cfg-imgbb" placeholder="ImgBB API Key" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="deleteSettings()">Delete Keys</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn" onclick="closeSettings()">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveSettings()">Save Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
