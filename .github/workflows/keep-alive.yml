@@ -1,0 +1,24 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs once every day at 06:00 UTC (11:30 AM IST)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: sb_publishable_HDMlCd018PO7uefziH9EQQ_-1KWkoaf" \
+            "https://xsxowedwdimpdtvjwgvu.supabase.co/rest/v1/products?select=id&limit=1")
+          echo "HTTP Status: $STATUS"
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+            echo "Supabase ping successful!"
+          else
+            echo "Supabase ping failed with status $STATUS"
+            exit 1
+          fi
